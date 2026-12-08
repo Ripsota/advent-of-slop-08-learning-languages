@@ -1,32 +1,37 @@
-# My Advent of AI Slop entry
+# Caffè Italiano · A1 — Speed Dating Language Course
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Built for Day 8 ("Learning languages") of [Advent of AI Slop](https://advent-of-slop.quesma.com).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+**Live page:** https://ripsota.github.io/advent-of-slop-08-learning-languages/
 
-## Publishing
+## What was built
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+An interactive A1-level Italian course styled as an evening at an Italian speed-dating café:
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+1. **Profile Setup:** Choose your gender (*Donna*, *Uomo*, *Non-binario* — adapting Italian grammatical agreement in greetings and reactions) and who you want to meet (*Donne*, *Uomini*, *Non-binari*, or *Tutti* with per-table selection).
+2. **5 Speed-Dating Tables:** Meet the **Doctor**, **IT Nerd**, **Sport Freak**, **Travel Enthusiast**, and **Teacher**.
+3. **Introductions & 10 Target Words:** Each character introduces their job and hobbies in simple A1 Italian with audio playback, toggleable English translation, and 10 clickable vocabulary words highlighted directly in the text.
+4. **3D Memory Cards:** Flip through 10 flashcards per character with phonetic guides, example sentences, Italian speech synthesis, shuffle/filter controls, and mastery tracking saved in `localStorage`.
+5. **Fill-in-the-Sentence Quiz:** Complete 10 A1 sentences (*Completa la frase*) using the vocabulary learned on that date to unlock a second-date match score.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## Sources
 
-## More
+- **Typography:** [Google Fonts](https://fonts.google.com/) (`Fraunces` and `Plus Jakarta Sans`)
+- **Italian Pronunciation:** Browser [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) (`speechSynthesis`, `it-IT`)
+- **Sound Effects:** Browser [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) (synthesized café bell, card flip, and quiz chimes; no external audio assets)
+- **Illustrations & Curriculum:** Custom inline SVG portraits (`src/portraits.ts`) and original A1 Italian curriculum (`src/data/curriculum.ts`)
+- **Starter Template:** [QuesmaOrg/advent-of-slop-template](https://github.com/QuesmaOrg/advent-of-slop-template)
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+## How it was made
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+- **Model:** Gemini 4 Hydrogen (High)
+- **Agent:** Antigravity
+- **Tokens used:** Not exposed inside the agent session
+
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```
