@@ -8,6 +8,7 @@ import {
   playWrong,
   setSoundEnabled,
   speakItalian,
+  stopSpeaking,
 } from './audio';
 import { CHARACTERS, formatUserAdjective, renderIntroText, resolveCharacterGender } from './data/curriculum';
 import { renderPortraitSvg } from './portraits';
@@ -1008,6 +1009,7 @@ app.addEventListener('click', (event) => {
       render();
       break;
     case 'open-setup':
+      stopSpeaking();
       state.screen = 'setup';
       render();
       break;
@@ -1024,6 +1026,7 @@ app.addEventListener('click', (event) => {
       render();
       break;
     case 'back-lounge':
+      stopSpeaking();
       state.screen = 'lounge';
       state.activeCharacterId = null;
       render();
@@ -1033,7 +1036,7 @@ app.addEventListener('click', (event) => {
         const char = getCharacterById(state.activeCharacterId);
         const gender = getActiveGenderForCharacter(char.id);
         const text = renderIntroText(char.personas[gender].introIt, state.userGender ?? 'nonbinary');
-        speakItalian(text, 0.86);
+        speakItalian(text, 0.9, gender);
       }
       break;
     case 'toggle-translation':

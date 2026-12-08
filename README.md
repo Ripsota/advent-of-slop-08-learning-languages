@@ -17,7 +17,7 @@ An interactive A1-level Italian course styled as an evening at an Italian speed-
 ## Sources
 
 - **Typography:** [Google Fonts](https://fonts.google.com/) (`Fraunces` and `Plus Jakarta Sans`)
-- **Italian Pronunciation:** Browser [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) (`speechSynthesis`, `it-IT`)
+- **Italian Pronunciation:** Pre-generated native Italian neural audio clips via [edge-tts](https://github.com/rany2/edge-tts) (`it-IT-IsabellaNeural`, `it-IT-DiegoNeural`, `it-IT-ElsaNeural`), with browser [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) (`it-IT`) fallback
 - **Sound Effects:** Browser [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) (synthesized café bell, card flip, and quiz chimes; no external audio assets)
 - **Illustrations & Curriculum:** Custom inline SVG portraits (`src/portraits.ts`) and original A1 Italian curriculum (`src/data/curriculum.ts`)
 - **Starter Template:** [QuesmaOrg/advent-of-slop-template](https://github.com/QuesmaOrg/advent-of-slop-template)
